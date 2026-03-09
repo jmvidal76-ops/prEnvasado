@@ -1,4 +1,4 @@
-Ôªønamespace MSM_EnvasadoAPI.Queries.Envasado
+namespace MSM_EnvasadoAPI.Queries.Envasado
 {
     public class Envasado_Queries
     {
@@ -125,7 +125,7 @@
 
         public static readonly string ObtenerStockMMPPEnvasado = @"
         -- Obtiene stock relacionado con los materiales que le pasamos
-        WITH SUMA_SOLICITUDES AS (
+        ;WITH SUMA_SOLICITUDES AS (
             SELECT
 				sm.Fuente,                
                 sm.IdMaterial,			
@@ -133,7 +133,7 @@
 				sm.Destino,
                 COALESCE(SUM(sm.CantidadPeticion), 0) AS TotalUnidadesSolicitadas
             FROM [MES_MSM].[petmmppenv].[Peticiones] sm
-            WHERE sm.IdEstadoSolicitud IN (1, 2, 3) -- Filtramos por los estados v√°lidos
+            WHERE sm.IdEstadoSolicitud IN (1, 2, 3) -- Filtramos por los estados v·lidos
             AND sm.IdTipoSolicitud = 1 
             GROUP BY sm.Fuente, sm.IdMaterial, sm.EAN, sm.Destino
         )
@@ -163,7 +163,7 @@
             ON LTRIM(REPLACE(mc.IdClaseMaterial, CHAR(160), '')) = LTRIM(REPLACE(m.IdClase, CHAR(160), ''))
            AND (
                 LEFT(LTRIM(REPLACE(m.Descripcion, CHAR(160), '')), 3) = LTRIM(REPLACE(mc.IdSubClaseMaterial, CHAR(160), ''))
-                OR LTRIM(REPLACE(mc.IdSubClaseMaterial, CHAR(160), '')) = ''  -- o subclase vac√≠a
+                OR LTRIM(REPLACE(mc.IdSubClaseMaterial, CHAR(160), '')) = ''  -- o subclase vacÌa
                )
         OUTER APPLY (
             SELECT TOP 1
@@ -190,7 +190,7 @@
         //sm.Destino,
         //            COALESCE(SUM(sm.Cantidad), 0) AS TotalUnidadesSolicitadas
         //        FROM [MES_MSM].[dbo].[SolicitudMPEnvasadoMision] sm
-        //        WHERE sm.IdEstadoSolicitud IN (1, 2, 3) -- Filtramos por los estados v√°lidos
+        //        WHERE sm.IdEstadoSolicitud IN (1, 2, 3) -- Filtramos por los estados v·lidos
         //        AND sm.IdTipoSolicitud = 1 
         //        GROUP BY sm.Fuente, sm.IdMaterial, sm.EAN, sm.Destino
         //    )
@@ -220,7 +220,7 @@
         //        ON LTRIM(REPLACE(mc.IdClaseMaterial, CHAR(160), '')) = LTRIM(REPLACE(m.IdClase, CHAR(160), ''))
         //       AND (
         //            LEFT(LTRIM(REPLACE(m.Descripcion, CHAR(160), '')), 3) = LTRIM(REPLACE(mc.IdSubClaseMaterial, CHAR(160), ''))
-        //            OR LTRIM(REPLACE(mc.IdSubClaseMaterial, CHAR(160), '')) = ''  -- o subclase vac√≠a
+        //            OR LTRIM(REPLACE(mc.IdSubClaseMaterial, CHAR(160), '')) = ''  -- o subclase vacÌa
         //           )
         //    OUTER APPLY (
         //        SELECT TOP 1
@@ -240,8 +240,7 @@
 
         public static readonly string ObtenerStockMMPPEnvasadoAgrupado = @"     
         DECLARE @ZonaFiltro VARCHAR(20) = NULLIF(@IdZona, '');
-
-        WITH SUMA_SOLICITUDES AS (
+        ;WITH SUMA_SOLICITUDES AS (
             SELECT Fuente, IdMaterial,
                    SUM(CantidadPeticion) AS TotalUnidadesSolicitadas
             FROM [MES_MSM].[petmmppenv].[Peticiones]
@@ -282,7 +281,7 @@
             INNER JOIN CLASES_FILTRADAS cf
                    ON m.IdClase = cf.IdClaseMMPP
                   AND SUBSTRING(m.Descripcion,1,3) = cf.IdSubClaseMMPP
-            WHERE m.IdMaterial IN (@Mat0,@Mat1,@Mat2,@Mat3,@Mat4,@Mat5,@Mat6,@Mat7,@Mat8,@Mat9,@Mat10,@Mat11,@Mat12,@Mat13)
+            {@Materiales}
         )
         SELECT
             IdMaterial,
@@ -301,7 +300,7 @@
 
         public static readonly string ObtenerStockMMPPEnvasadoLote = @"   
         -- Obtiene stock de un material obteniendo los datos con el lote del proveedor (Creacion peticiones Portal, grid abajo con lotes)
-        WITH SUMA_SOLICITUDES AS (
+        ;WITH SUMA_SOLICITUDES AS (
             SELECT
                 sm.Fuente,
                 sm.IdMaterial,
@@ -387,7 +386,7 @@
             ON LTRIM(REPLACE(mc.IdClaseMaterial, CHAR(160), '')) = LTRIM(REPLACE(m.IdClase, CHAR(160), ''))
            AND (
                 LEFT(LTRIM(REPLACE(m.Descripcion, CHAR(160), '')), 3) = LTRIM(REPLACE(mc.IdSubClaseMaterial, CHAR(160), ''))
-                OR LTRIM(REPLACE(mc.IdSubClaseMaterial, CHAR(160), '')) = ''  -- o subclase vac√≠a
+                OR LTRIM(REPLACE(mc.IdSubClaseMaterial, CHAR(160), '')) = ''  -- o subclase vacÌa
                )       
         OUTER APPLY (
             SELECT TOP 1
@@ -431,3 +430,4 @@
         ";
     }
 }
+
